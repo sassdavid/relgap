@@ -101,6 +101,16 @@ run = [
 description = "Copy relgap-action's action.yml at the commit docs/ci/relgap-action.yml pins, after Renovate moves the pin"
 run = "go run ./scripts/gensite -fetch-action"
 
+# renovate-regen.yml runs this on Renovate branches (engineering ADR-0018). The generators exit 1
+# after they rewrite a stale file, so the first two lines only write; the last one must pass.
+[tasks."docs:regen"]
+description = "Refresh the relgap-action copy and every generated docs file after a dependency update"
+run = """
+go run ./scripts/gendocs || true
+go run ./scripts/gensite -fetch-action || true
+mise run docs
+"""
+
 # Needs a built site and Chrome: CHROME_PATH, or google-chrome or chromium on PATH. CI runs it on
 # ubuntu-latest, which has Chrome; mise doesn't install a browser.
 [tasks."docs:a11y"]
