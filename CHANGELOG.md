@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.14.1](https://github.com/sassdavid/relgap/compare/v0.14.0...v0.14.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#132](https://github.com/sassdavid/relgap/issues/132)) ([5b81398](https://github.com/sassdavid/relgap/commit/5b81398d1ad8495ff8d0296afea8de8bfb4bc0c8))
+* **deps:** update aws-sdk-go-v2 monorepo ([#143](https://github.com/sassdavid/relgap/issues/143)) ([408ee3c](https://github.com/sassdavid/relgap/commit/408ee3c6953146d799af836cd324d5e9afc10c3c))
+* **deps:** update dependency oxfmt to v0.80.0 ([#135](https://github.com/sassdavid/relgap/issues/135)) ([f16f460](https://github.com/sassdavid/relgap/commit/f16f4602e1790b4e0dd63d11577ed68a91583ddd))
+* **deps:** update module github.com/aws/smithy-go to v1.28.10 ([#133](https://github.com/sassdavid/relgap/issues/133)) ([109fdce](https://github.com/sassdavid/relgap/commit/109fdceb500e6bca837f72a48b9e672483c5ff76))
+* **deps:** update module github.com/aws/smithy-go to v1.28.11 ([#140](https://github.com/sassdavid/relgap/issues/140)) ([7a4f1b5](https://github.com/sassdavid/relgap/commit/7a4f1b573f1d4efa418bec04915a85cc10e88cae))
+* **deps:** update module github.com/charmbracelet/x/ansi to v0.12.0 ([#136](https://github.com/sassdavid/relgap/issues/136)) ([2749176](https://github.com/sassdavid/relgap/commit/2749176b6882938e8052d61da69c866cd8f9fca9))
+
 ## [0.14.0](https://github.com/sassdavid/relgap/compare/v0.13.1...v0.14.0) (2026-11-24)
 
 
