@@ -1,4 +1,4 @@
-# sassdavid/relgap-action action.yml at 72f0b2c5c6db2930ef7d3410e4700eeec60595e8 (v1.3.1). Written by go run ./scripts/gensite -fetch-action; don't edit.
+# sassdavid/relgap-action action.yml at ffb432570df179f163a1bba09e3626bc60e0f28c (v1.4.0). Written by go run ./scripts/gensite -fetch-action; don't edit.
 name: relgap
 description: Install a verified relgap release, report to code scanning, or keep one pull request comment.
 author: sassdavid
@@ -108,7 +108,7 @@ runs:
       run: bash "$GITHUB_ACTION_PATH/scripts/run.sh"
     # Runs after a failed gate too, so code scanning shows what failed it.
     - if: ${{ !cancelled() && inputs.sarif == 'true' && steps.run.outputs.sarif-file != '' }}
-      uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+      uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
       with:
         sarif_file: ${{ steps.run.outputs.sarif-file }}
         category: ${{ steps.run.outputs.sarif-category }}
