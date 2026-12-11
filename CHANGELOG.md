@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.14.2](https://github.com/sassdavid/relgap/compare/v0.14.1...v0.14.2) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#154](https://github.com/sassdavid/relgap/issues/154)) ([a623f9a](https://github.com/sassdavid/relgap/commit/a623f9a34b720c051174210d54aec8e88444b7ab))
+* **deps:** update dependency oxfmt to v0.81.0 ([#155](https://github.com/sassdavid/relgap/issues/155)) ([9fd51bf](https://github.com/sassdavid/relgap/commit/9fd51bf7f4705178f9bf137b08fd638edef7d6f8))
+* **deps:** update module github.com/aws/smithy-go to v1.28.13 ([#152](https://github.com/sassdavid/relgap/issues/152)) ([9f88533](https://github.com/sassdavid/relgap/commit/9f88533b59cc4d0b88305cb33a10c79dac13cd73))
+* **deps:** update module github.com/cli/go-gh/v2 to v2.17.1 ([#153](https://github.com/sassdavid/relgap/issues/153)) ([c248b4f](https://github.com/sassdavid/relgap/commit/c248b4f3c42c5aa0c9d4b4bf87b3bd881caec37d))
+* **deps:** update module github.com/modelcontextprotocol/go-sdk to v1.9.0 ([#156](https://github.com/sassdavid/relgap/issues/156)) ([e646c30](https://github.com/sassdavid/relgap/commit/e646c30b02cde20e01e39654628b7192dfa33ef9))
+
 ## [0.14.1](https://github.com/sassdavid/relgap/compare/v0.14.0...v0.14.1) (2026-12-01)
 
 
