@@ -89,7 +89,6 @@ func TestLiveCorpus(t *testing.T) {
 }
 
 // checkLive digests one corpus range and returns what differs from corpus.yaml and the golden.
-// The expected and actual golden data go to prefix.want.json and prefix.got.json.
 func checkLive(t *testing.T, tool corpusTool, cache, prefix string) []string {
 	t.Helper()
 	var problems []string
@@ -128,28 +127,49 @@ func checkLive(t *testing.T, tool corpusTool, cache, prefix string) []string {
 	if tool.Golden == "" {
 		return problems
 	}
+	return append(problems, checkGolden(t, tool, data, prefix)...)
+}
+
+// checkGolden compares the digest data with the tool's golden. With a golden_ref, it compares a
+// second digest that reads the changelog at that commit instead. The expected and actual data,
+// without line anchors, go to prefix.want.json and prefix.got.json, so the drift issue's diff
+// shows only what the comparison counts.
+func checkGolden(t *testing.T, tool corpusTool, data *liveData, prefix string) []string {
+	t.Helper()
+	if tool.GoldenRef != "" {
+		pinned := t.TempDir()
+		if err := pinEntry(tool, pinned); err != nil {
+			return []string{err.Error()}
+		}
+		var err error
+		if data, err = liveDigest(t, pinned, "digest", tool.Tool, tool.Range, "--format", "json"); err != nil {
+			return []string{err.Error()}
+		}
+	}
 	golden, err := os.ReadFile(filepath.Join("..", "..", "testdata", "golden", tool.Golden))
 	if err != nil {
-		return append(problems, err.Error())
+		return []string{err.Error()}
 	}
 	want, err := envelopeData(golden)
 	if err != nil {
-		return append(problems, fmt.Sprintf("read golden %s: %v", tool.Golden, err))
+		return []string{fmt.Sprintf("read golden %s: %v", tool.Golden, err)}
 	}
-	if !bytes.Equal(lineAnchor.ReplaceAll(want, []byte(`"`)), lineAnchor.ReplaceAll(data.raw, []byte(`"`))) {
-		if added, verr := newVersions(want, data.raw); verr != nil {
-			problems = append(problems, verr.Error())
-		} else if len(added) > 0 {
-			problems = append(problems, fmt.Sprintf(
-				"new versions inside the range: %s; pick a range that crosses only end-of-life release lines (testdata/corpus.yaml)",
-				strings.Join(added, ", "),
-			))
-		}
-		problems = append(problems, fmt.Sprintf("the digest differs from testdata/golden/%s", tool.Golden))
-		_ = os.WriteFile(prefix+".want.json", want, 0o600)
-		_ = os.WriteFile(prefix+".got.json", data.raw, 0o600)
+	want, got := lineAnchor.ReplaceAll(want, []byte(`"`)), lineAnchor.ReplaceAll(data.raw, []byte(`"`))
+	if bytes.Equal(want, got) {
+		return nil
 	}
-	return problems
+	var problems []string
+	if added, verr := newVersions(want, got); verr != nil {
+		problems = append(problems, verr.Error())
+	} else if len(added) > 0 {
+		problems = append(problems, fmt.Sprintf(
+			"new versions inside the range: %s; pick a range that crosses only end-of-life release lines (testdata/corpus.yaml)",
+			strings.Join(added, ", "),
+		))
+	}
+	_ = os.WriteFile(prefix+".want.json", want, 0o600)
+	_ = os.WriteFile(prefix+".got.json", got, 0o600)
+	return append(problems, fmt.Sprintf("the digest differs from testdata/golden/%s", tool.Golden))
 }
 
 type liveData struct {

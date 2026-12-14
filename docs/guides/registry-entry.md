@@ -86,6 +86,9 @@ the content directory from the path, such as `website/content/en`; set `content_
 guess is wrong. Without `site_url` the links keep their text and lose the link.
 
 `ignore_sections` drops headings that hold no changes, such as install steps.
+`fallback: true` on a source reads it only for versions that the sources before it gave no
+entries for. Set it on `gh-release` when the release bodies copy a changelog that upstream edits
+after a release, as claude-code's do.
 `breaking_markers` lists literal text that marks an entry as breaking, such as kubectl's
 `ACTION REQUIRED`. [Classification and confidence](/concepts/classification) shows how the
 headings and markers set each entry's kind.

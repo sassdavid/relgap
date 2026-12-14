@@ -50,6 +50,7 @@ Changelog sources, tried and merged in order. Empty means auto-discovery.
 | `sources[].anchor` | string |  |  | web-doc: id of a version's element on the page, with the path_template placeholders, such as go{version}. |
 | `sources[].content` | string |  |  | web-doc: selector (tag, #id and .class without spaces) of the element to convert. Default main, else body. |
 | `sources[].content_dir` | string |  |  | changelog-file: the Hugo content directory in the repository, such as website/content/en. Default: the path up to the last content/ directory, plus a language directory after it. |
+| `sources[].fallback` | boolean |  |  | Read this source only for the versions that the sources before it gave no entries for, such as release bodies that repeat a changelog file. Default: false, and every source adds its entries. |
 | `sources[].from_heading` | string |  |  | Heading whose section holds the upgrade notes. |
 | `sources[].heading` | string |  |  | Regular expression for a version's heading; {version} is replaced first. |
 | `sources[].ignore_sections` | list of strings |  |  | Headings, or heading paths joined with " › ", whose entries are dropped. A heading matches when it equals the item or starts with it and a space. |

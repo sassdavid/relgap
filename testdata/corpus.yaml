@@ -1,11 +1,14 @@
 # The 30-tool corpus from docs/plan/testing.md, written the way a user types each tool. The nightly
 # live test (internal/cli/live_test.go, `mise run test:live`) digests each range against GitHub:
-#   range     digested as in `relgap digest <tool> <range>`
-#   adapters  source adapters that must produce entries (at --min-confidence 0)
-#   breaking  breaking entries at the default --min-confidence; a change by more than tolerance
-#             (default 2) is drift
-#   golden    a digest golden under testdata/golden whose data must match exactly
-#   skip      why the tool isn't digested yet
+#   range       digested as in `relgap digest <tool> <range>`
+#   adapters    source adapters that must produce entries (at --min-confidence 0)
+#   breaking    breaking entries at the default --min-confidence; a change by more than tolerance
+#               (default 2) is drift
+#   golden      a digest golden under testdata/golden whose data must match exactly
+#   golden_ref  the commit at which the golden digest reads the tool's changelog-file sources, for
+#               a changelog whose released sections upstream edits on its default branch; the
+#               adapters and breaking checks still read the registry's ref
+#   skip        why the tool isn't digested yet
 # A range with a golden crosses only end-of-life release lines below the line of its end. A patch
 # of a supported older line sorts inside the range (3.5.8 sorts below 3.6.1) and breaks the golden;
 # a patch on the end's line sorts above the end. Check the lines on endoflife.date.
@@ -120,6 +123,7 @@ tools:
     adapters: [changelog-file]
     breaking: 1
     golden: corpus/claude-code.json
+    golden_ref: 0ed94698aa0aeee471465fc9c867c2e8434c4d68 # tag v2.1.319
   - tool: golangci-lint
     range: 2.13.0..2.15.0
     adapters: [changelog-file]

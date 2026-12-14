@@ -215,6 +215,7 @@ func (d *Digester) list(ctx context.Context, t registry.ToolSpec) ([]version.Ref
 type reader struct {
 	adapter    source.Adapter
 	classifier *classify.Classifier
+	fallback   bool // reads only the versions that earlier readers gave no entries for
 }
 
 // Digest lists the tool's versions, selects the range and classifies the notes of each version.
@@ -364,7 +365,9 @@ func EntriesOf(entries []classify.Entry, kinds []classify.Kind) []classify.Entry
 }
 
 // collect runs every reader and drops entries an earlier source already had for the version,
-// since a release body often repeats the changelog.
+// since a release body often repeats the changelog. A fallback reader gets only the versions
+// that no earlier reader gave entries for, so a changelog bullet reworded after the release
+// doesn't come back from the release body in its old wording.
 func collect(
 	ctx context.Context,
 	t registry.ToolSpec,
@@ -373,13 +376,22 @@ func collect(
 ) ([]classify.Entry, error) {
 	var out []classify.Entry
 	seen := map[string]bool{}
+	covered := map[string]bool{}
 	for _, rd := range readers {
-		notes, err := rd.adapter.Fetch(ctx, t, vs)
+		want := vs
+		if rd.fallback {
+			want = slices.DeleteFunc(slices.Clone(vs), func(v version.Version) bool { return covered[v.V.String()] })
+			if len(want) == 0 {
+				continue
+			}
+		}
+		notes, err := rd.adapter.Fetch(ctx, t, want)
 		if err != nil {
 			return nil, fmt.Errorf("%s: %w", t.Name, err)
 		}
 		for _, n := range notes {
 			for _, e := range rd.classifier.Entries(n) {
+				covered[e.Version] = true
 				key := e.Version + "\x00" + normalize(e.Text)
 				if !seen[key] {
 					seen[key] = true
@@ -492,7 +504,7 @@ func (d *Digester) readers(
 		if classifyErr != nil {
 			return nil, fmt.Errorf("%s: %w", t.Name, classifyErr)
 		}
-		out = append(out, reader{adapter: a, classifier: c})
+		out = append(out, reader{adapter: a, classifier: c, fallback: s.Fallback})
 	}
 	return out, nil
 }

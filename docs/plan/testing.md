@@ -25,11 +25,19 @@ The corpus mirrors the author's real toolchain (dotfriedrice `_mise/config.toml`
   `3.5.0..3.6.1`. A range with a golden therefore crosses only end-of-life lines below the line of its
   end (check endoflife.date); a later patch on the end's line sorts above the end. When a golden differs
   because of new versions, the live test names them in the issue.
+- A golden's input must stay frozen too. Upstream rewords bullets of released versions in a
+  changelog on its default branch (claude-code reworded a 2.1.319 bullet on 2026-12-08), which
+  changes the digest without a relgap change. A corpus tool with `golden_ref` compares its golden
+  with a digest that reads the changelog-file sources at that commit, through a registry entry in
+  the cache's `registry/` directory; the adapters and breaking checks still read the registry's
+  ref. `TestSpec_source_adapters_2` writes the same entry with the `corpuspin` script command, and
+  `TestCorpusGoldenRefs` checks that it lints ([ADR-0022](adr/0022-fallback-sources-and-pinned-corpus-goldens.md)).
 - **Nightly `live.yml`** (04:41 UTC and on demand): `mise run test:live` runs `TestLiveCorpus`
   (`//go:build live`) against GitHub and the web with `GITHUB_TOKEN`, from a job that can only read the
   repository. For each tool it checks the expected adapters (at `--min-confidence 0`), the breaking count and,
   with a golden, the exact digest data. It writes `results.json` and, for a golden that differs, the expected
-  and actual data. A second job with `issues: write` runs `scripts/corpus-issues.sh`: it opens an issue titled
+  and actual data without `#L` line anchors, which a growing file moves and the comparison ignores.
+  A second job with `issues: write` runs `scripts/corpus-issues.sh`: it opens an issue titled
   "corpus drift: <tool>" (label `corpus-drift`) with what differs and the first 60,000 characters of the
   diff, comments on the open one instead when there is one, and closes it when the tool is clean again. The
   test refuses to run with `GOLDEN_UPDATE` set, and nothing in the workflow writes to the repository.

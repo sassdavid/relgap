@@ -135,6 +135,14 @@ func runRelgap(args []string) int {
 			return 1
 		}
 		defer os.RemoveAll(dir)
+		// Registry entries the script wrote, such as a corpuspin entry, stay.
+		if src := os.Getenv("RELGAP_CACHE_DIR"); src != "" {
+			err = os.CopyFS(filepath.Join(dir, "registry"), os.DirFS(filepath.Join(src, "registry")))
+			if err != nil && !errors.Is(err, fs.ErrNotExist) {
+				_, _ = fmt.Fprintln(os.Stderr, err)
+				return 1
+			}
+		}
 		d.Env = append(d.Env, "RELGAP_CACHE_DIR="+dir)
 	}
 	if paths := os.Getenv(envCassette); paths != "" {
@@ -355,6 +363,7 @@ func scriptParams(t *testing.T, files ...string) testscript.Params {
 			"usegit":       cmdUseGit,
 			"genaudittree": cmdGenAuditTree,
 			"osvqueries":   cmdOSVQueries,
+			"corpuspin":    cmdCorpusPin,
 		},
 	}
 }
@@ -519,6 +528,26 @@ func validateJSON(schemaName string, data []byte) error {
 		return fmt.Errorf("parse instance: %w", err)
 	}
 	return sch.Validate(inst) //nolint:wrapcheck // the validation error is the message
+}
+
+// cmdCorpusPin writes the registry entry of a corpus tool with its golden_ref to the
+// registry directory of $RELGAP_CACHE_DIR, as the live corpus does before it compares the golden:
+//
+//	corpuspin claude-code
+func cmdCorpusPin(ts *testscript.TestScript, neg bool, args []string) {
+	if neg || len(args) != 1 {
+		ts.Fatalf("usage: corpuspin <tool>")
+	}
+	cache := ts.Getenv("RELGAP_CACHE_DIR")
+	if cache == "" {
+		ts.Fatalf("corpuspin needs RELGAP_CACHE_DIR")
+	}
+	tool, err := findCorpusTool(args[0])
+	ts.Check(err)
+	if tool.GoldenRef == "" {
+		ts.Fatalf("%s has no golden_ref in corpus.yaml", tool.Tool)
+	}
+	ts.Check(pinEntry(tool, cache))
 }
 
 // cmdCountsMatch checks that every digest in the digest JSON files matches the outdated pins
