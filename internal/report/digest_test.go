@@ -136,6 +136,74 @@ func TestDigestReleases(t *testing.T) {
 	assert.Equal(t, []string{"v1.1:CHANGELOG.md"}, gh.files404, "a missing file is skipped")
 }
 
+// TestSpec_source_adapters_8: a fallback source reads only the versions that the sources before
+// it gave no entries for. A changelog bullet reworded after the release doesn't come back from
+// the release body, and a version missing from the changelog still gets its release body.
+func TestSpec_source_adapters_8(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name     string
+		fallback bool
+		want     []string
+		fetched  [][]string
+	}{
+		{
+			name:     "fallback",
+			fallback: true,
+			want: []string{
+				"1.1.0 changelog-file Fixed the cache key for refs with a slash",
+				"1.2.0 gh-release Fixed the login prompt",
+			},
+			fetched: [][]string{{"v1.2.0"}},
+		},
+		{
+			name: "composite",
+			want: []string{
+				"1.1.0 changelog-file Fixed the cache key for refs with a slash",
+				"1.1.0 gh-release Fixed the cache key for branch names",
+				"1.2.0 gh-release Fixed the login prompt",
+			},
+			fetched: [][]string{{"v1.1.0", "v1.2.0"}},
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			gh := &fakeGitHub{
+				releases: []github.Release{
+					{Tag: "v1.2.0", Body: "- Fixed the login prompt\n"},
+					{Tag: "v1.1.0", Body: "- Fixed the cache key for branch names\n"},
+					{Tag: "v1.0.0"},
+				},
+				files: map[string]string{
+					"main:CHANGELOG.md": "# Changelog\n\n## 1.1.0\n\n- Fixed the cache key for refs with a slash\n",
+				},
+			}
+			got, err := report.NewDigester(slog.New(slog.DiscardHandler), gh, nil).
+				Digest(t.Context(), report.DigestRequest{
+					Tool: spec(
+						registry.UniverseReleases,
+						registry.Source{Kind: "changelog-file", PathTemplate: "CHANGELOG.md", Ref: "main"},
+						registry.Source{Kind: "gh-release", Fallback: tt.fallback},
+					),
+					From: "1.0.0",
+				})
+			require.NoError(t, err)
+			var rows []string
+			for _, e := range got.Entries {
+				rows = append(rows, e.Version+" "+e.Source.Adapter+" "+e.Text)
+			}
+			assert.Equal(t, tt.want, rows)
+			assert.Equal(
+				t,
+				tt.fetched,
+				gh.fetched,
+				"release bodies of the versions the changelog covers aren't fetched",
+			)
+		})
+	}
+}
+
 func TestDigestMajorJump(t *testing.T) {
 	t.Parallel()
 	gh := &fakeGitHub{releases: []github.Release{

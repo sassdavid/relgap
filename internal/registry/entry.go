@@ -170,6 +170,7 @@ type Source struct {
 	SiteURL        string   `json:"site_url,omitempty"        yaml:"site_url"`    // changelog-file: base URL of the Hugo site
 	ContentDir     string   `json:"content_dir,omitempty"     yaml:"content_dir"` // changelog-file: Hugo content directory
 	JSON           *JSONMap `json:"json,omitempty"            yaml:"json"`
+	Fallback       bool     `json:"fallback,omitempty"        yaml:"fallback,omitempty"` // read only for versions earlier sources gave no entries for
 }
 
 // JSONMap says how a structured-json document becomes Markdown entries.

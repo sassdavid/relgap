@@ -40,6 +40,10 @@ per version:
 - An entry that an earlier source already had for the same version is dropped. Two entries count
   as the same when their words match once link targets, URLs and issue numbers are removed,
   because a release body often repeats the changelog with different links.
+- A source with `fallback: true` reads only the versions that the sources before it gave no
+  entries for. claude-code sets it on its release bodies: upstream rewords released bullets in
+  `CHANGELOG.md`, while each release body keeps its first wording, so both wordings would show.
+  The release bodies still fill 2.1.146, which has no section in the changelog.
 
 Each changelog file and web page is fetched and parsed once per run, however many versions read
 it. Every entry keeps the links of its source, and the digest links each version to its GitHub

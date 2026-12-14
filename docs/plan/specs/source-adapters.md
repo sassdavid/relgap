@@ -23,7 +23,9 @@ type VersionNotes struct{ Version version.V; Markdown string; Source SourceRef }
 A tool's `sources` list is **composite**: all adapters run and results merge per version, each entry
 keeping its own `SourceRef`. Duplicate bullets (release body repeating the changelog) are dropped by
 normalized-text hash. Sources run in the order listed, except that upgrade-notes runs first, so
-its entries keep their own source when the changelog repeats them.
+its entries keep their own source when the changelog repeats them. A source with `fallback: true`
+fetches and reads only the versions that the sources before it gave no entries for
+([ADR-0022](../adr/0022-fallback-sources-and-pinned-corpus-goldens.md)).
 
 ### Template placeholders
 `{version}`, `{major}`, `{minor}` (the minor number alone, so a minor line is
@@ -97,3 +99,9 @@ Following Renovate and Dependabot:
   a block shortcode (`{{% alert %}}`) are dropped without moving line numbers. (`TestSpec_source_adapters_7`,
   [ADR-0015](../adr/0015-renovate-annotations-and-terraform-modules.md); karpenter's upgrade guide
   sets `site_url: https://karpenter.sh/`.)
+- [x] A source with `fallback: true` reads only the versions that the sources before it gave no
+  entries for: a changelog bullet reworded after the release doesn't come back from the release
+  body, the release bodies of covered versions aren't fetched, and a version the changelog lacks
+  still gets its release body. (`TestSpec_source_adapters_8`,
+  [ADR-0022](../adr/0022-fallback-sources-and-pinned-corpus-goldens.md); claude-code's
+  `gh-release`.)

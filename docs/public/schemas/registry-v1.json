@@ -140,6 +140,10 @@
               "text": { "type": "string", "minLength": 1, "description": "Entry text with {field} placeholders, such as {category}: {description}." },
               "link": { "type": "string", "minLength": 1, "description": "Field holding a URL for the entry." }
             }
+          },
+          "fallback": {
+            "type": "boolean",
+            "description": "Read this source only for the versions that the sources before it gave no entries for, such as release bodies that repeat a changelog file. Default: false, and every source adds its entries."
           }
         },
         "dependentRequired": { "content_dir": ["site_url"] },

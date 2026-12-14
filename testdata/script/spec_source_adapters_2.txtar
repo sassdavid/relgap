@@ -1,7 +1,8 @@
 # The corpus subset: five digests whose data the nightly live corpus compares with these goldens.
 # terraform reads a changelog on release branches and release bodies, kubectl per-minor changelog
 # files with upgrade notes, awscli structured JSON on the v2 branch, argocd release bodies and the
-# 3.2-3.3 upgrade guide, claude-code a 1.2 MB changelog and release bodies that repeat it.
+# 3.2-3.3 upgrade guide, claude-code a 1.2 MB changelog with release bodies as a fallback. The
+# claude-code changelog is read at its golden_ref from corpus.yaml, as in the live corpus.
 # Every line below the line of a range's end is end-of-life, so no backport can land inside a range.
 env TEST_NOW=2026-11-12T12:00:00Z
 env GH_TOKEN=$TEST_GH_TOKEN
@@ -33,6 +34,8 @@ stdout '"adapter": "upgrade-guide"'
 stdout 'blob/v3\.3\.0/docs/operator-manual/upgrading/3\.2-3\.3\.md'
 ! stderr .
 
+env RELGAP_CACHE_DIR=$WORK/pinned
+corpuspin claude-code
 env TEST_CASSETTE=$CASSETTES/corpus/claude-code-2.1.300..2.1.319.yaml
 exec relgap digest claude-code 2.1.300..2.1.319 --format json
 golden stdout corpus/claude-code.json
