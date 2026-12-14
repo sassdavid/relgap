@@ -4,6 +4,8 @@
   Renovate runs) and [ADR-0016](0016-docs-site.md) (`aube-lock.yml` is now `renovate-regen.yml`).
 - Amended 2026-12-01: `security-ok`, the code scanning rule for zizmor and the gates in the action
   repos.
+- Amended 2026-12-14 (relgap only): `registry-refresh.yml` opens the weekly registry snapshot pull
+  request as the same app.
 
 ## Context
 The runs of 2026-11-30 in relgap and tfcensus, and the 7 days before them, showed these problems:
@@ -73,6 +75,13 @@ to bot pull requests as an app. None of them uses Renovate `postUpgradeTasks`.
 - `release-please.yml` runs release-please with a `sassdavid-renovate` token from the `renovate`
   environment, limited to contents and pull requests write. `release.yml` drops its tag trigger,
   because the app's tag would start it a second time, and gets `workflow_dispatch` with a tag input.
+- relgap's `registry-refresh.yml` refreshes the embedded mise and aqua registry snapshots every
+  Monday. They went 34 days without a refresh until 2026-12-14, and `registry.yml` failed on
+  relgap#169, a Renovate pull request that only moved action SHAs in that workflow. A job without
+  secrets runs `mise run registry:snapshot` and `mise run docs`. A second job, in the `renovate`
+  environment, accepts the snapshot files, their licenses and `docs/reference/snapshots.md` only.
+  It builds one commit on `main` with the git database API, moves the `registry-snapshot` branch
+  to it, and opens or updates the pull request as the `sassdavid-renovate` app.
 - `renovate.yml` also runs on every push to `main`. Its concurrency group turns a burst of merges
   into one more run.
 - Repository setting "Allow auto-merge" is on, so a pull request can wait for the required checks
@@ -89,7 +98,9 @@ to bot pull requests as an app. None of them uses Renovate `postUpgradeTasks`.
 - Renovate PRs get a second commit by the same app when a generated file changed. The first CI
   run on Renovate's own commit can fail until that commit lands, and the new push cancels it.
 - Release PRs show the `sassdavid-renovate` app as their author. The `renovate` environment's key
-  now also serves release-please.
+  now also serves release-please and, in relgap, `registry-refresh.yml`.
+- The weekly snapshot pull request waits for a review and a merge. `registry.yml` fails once it has
+  waited until a snapshot is over 30 days old.
 - A pushed tag no longer starts a release. Actions, release, Run workflow releases an existing tag.
 - Renovate runs after every merge to `main`, a few minutes each.
 - When Renovate ships an aube manager (renovatebot/renovate#44428), only the `aube install` step
