@@ -41,9 +41,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          version: 2026.12.3
+          version: 2026.12.6
       # Exit 3: a pin is end of life or has a known vulnerability. Exit 1: a source failed and no
       # gate matched. --out writes every file before the exit code is set.
       - name: relgap outdated
@@ -55,7 +55,7 @@ jobs:
       - name: step summary
         if: ${{ !cancelled() && hashFiles('outdated.md') != '' }}
         run: cat outdated.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         if: ${{ !cancelled() && hashFiles('outdated.sarif') != '' }}
         with:
           sarif_file: outdated.sarif
