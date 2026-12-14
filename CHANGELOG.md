@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.14.2](https://github.com/sassdavid/relgap/compare/v0.14.1...v0.14.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** refresh the embedded mise and aqua registry snapshots ([#174](https://github.com/sassdavid/relgap/issues/174)) ([f78491a](https://github.com/sassdavid/relgap/commit/f78491a7d672f653a9682161c80ffd9d5168bb3d))
+* **deps:** update aws-sdk-go-v2 monorepo ([#154](https://github.com/sassdavid/relgap/issues/154)) ([a623f9a](https://github.com/sassdavid/relgap/commit/a623f9a34b720c051174210d54aec8e88444b7ab))
+* **deps:** update aws-sdk-go-v2 monorepo ([#165](https://github.com/sassdavid/relgap/issues/165)) ([80163bd](https://github.com/sassdavid/relgap/commit/80163bd409ced391d378a7568bc5a0ef404a1042))
+* **deps:** update dependency oxfmt to v0.81.0 ([#155](https://github.com/sassdavid/relgap/issues/155)) ([9fd51bf](https://github.com/sassdavid/relgap/commit/9fd51bf7f4705178f9bf137b08fd638edef7d6f8))
+* **deps:** update go to 1.27.5 and the other mise tools ([#161](https://github.com/sassdavid/relgap/issues/161)) ([724e259](https://github.com/sassdavid/relgap/commit/724e259a2e4f32cd7d89d4157b81dcb69bf37ae3))
+* **deps:** update module github.com/aws/smithy-go to v1.28.13 ([#152](https://github.com/sassdavid/relgap/issues/152)) ([9f88533](https://github.com/sassdavid/relgap/commit/9f88533b59cc4d0b88305cb33a10c79dac13cd73))
+* **deps:** update module github.com/aws/smithy-go to v1.30.0 ([#170](https://github.com/sassdavid/relgap/issues/170)) ([f7626fd](https://github.com/sassdavid/relgap/commit/f7626fd2125aea8b25e6986bd942a19302a2d8c8))
+* **deps:** update module github.com/cli/go-gh/v2 to v2.17.1 ([#153](https://github.com/sassdavid/relgap/issues/153)) ([c248b4f](https://github.com/sassdavid/relgap/commit/c248b4f3c42c5aa0c9d4b4bf87b3bd881caec37d))
+* **deps:** update module github.com/google/jsonschema-go to v0.4.4 ([#166](https://github.com/sassdavid/relgap/issues/166)) ([4c6b06a](https://github.com/sassdavid/relgap/commit/4c6b06a1e34b9334c495a969a4d75658e450c4eb))
+* **deps:** update module github.com/modelcontextprotocol/go-sdk to v1.9.0 ([#156](https://github.com/sassdavid/relgap/issues/156)) ([e646c30](https://github.com/sassdavid/relgap/commit/e646c30b02cde20e01e39654628b7192dfa33ef9))
+* **deps:** update module github.com/modelcontextprotocol/go-sdk to v1.9.1 ([#167](https://github.com/sassdavid/relgap/issues/167)) ([18fc098](https://github.com/sassdavid/relgap/commit/18fc098b9a2ceef4236baf41c7a7065a35d720e4))
+* **deps:** update module github.com/yuin/goldmark/v2 to v2.1.17 ([#168](https://github.com/sassdavid/relgap/issues/168)) ([62e44de](https://github.com/sassdavid/relgap/commit/62e44defb471c772952376e19054c6986b2a0cc0))
+* **deps:** update module golang.org/x/mod to v0.44.0 ([#171](https://github.com/sassdavid/relgap/issues/171)) ([32109f7](https://github.com/sassdavid/relgap/commit/32109f76987e70aa0eeea37ab794c9fe7e7c2ad7))
+* **deps:** update module golang.org/x/net to v0.64.0 [security] ([#163](https://github.com/sassdavid/relgap/issues/163)) ([98911a6](https://github.com/sassdavid/relgap/commit/98911a6fb51913e2eba0cbd75c3ad43d2d226b89))
+* **deps:** update module golang.org/x/net to v0.65.0 ([#173](https://github.com/sassdavid/relgap/issues/173)) ([e2e81b2](https://github.com/sassdavid/relgap/commit/e2e81b22b44a65c2f4da839c60621146d08b22dd))
+* **deps:** update module golang.org/x/sys to v0.51.0 ([#172](https://github.com/sassdavid/relgap/issues/172)) ([afbbfbc](https://github.com/sassdavid/relgap/commit/afbbfbc06a8b6566be114f959c49e46f301d367b))
+* keep reworded changelog bullets from failing the live corpus ([#162](https://github.com/sassdavid/relgap/issues/162)) ([e088239](https://github.com/sassdavid/relgap/commit/e088239653c4a912e184c89bf2886f6e224e198c))
+
 ## [0.14.1](https://github.com/sassdavid/relgap/compare/v0.14.0...v0.14.1) (2026-12-01)
 
 
