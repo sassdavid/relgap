@@ -22,7 +22,7 @@ Back to the [docs index](../README.md).
 | [0005](adr/0005-http-and-api-clients.md) | retryablehttp, per-host rate limits, ETag cache, go-github/githubv4 |
 | [0006](adr/0006-testing-strategy.md) | unit / recorded component / testscript CLI / nightly live |
 | [0007](adr/0007-interactive-prompts.md) | no prompt library in MVP; huh later behind an interface |
-| [0008](adr/0008-lint-config.md) | maratori golden golangci config v2.15.0 + documented overrides |
+| [0008](adr/0008-lint-config.md) | maratori golden golangci config v2.16.0 + documented overrides |
 | [0009](adr/0009-release-goreleaser.md) | release-please + goreleaser, cosign, SBOM, attestations |
 | [0010](adr/0010-license-apache2.md) | Apache-2.0; MPL dependencies imported unmodified; no BSL code |
 | [0011](adr/0011-mcp-go-sdk.md) | `<tool> mcp` stdio server via the official Go SDK, read-only |
