@@ -39,9 +39,9 @@ jobs:
         with:
           fetch-depth: 0 # the base commit
           persist-credentials: false
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          version: 2026.12.6
+          version: 2026.12.12
       # Exit 3: an upgrade has a breaking change. Exit 1: a digest failed and no gate matched.
       # --out writes every file before the exit code is set.
       - name: relgap digest
