@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.14.3](https://github.com/sassdavid/relgap/compare/v0.14.2...v0.14.3) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** refresh the embedded mise and aqua registry snapshots ([#186](https://github.com/sassdavid/relgap/issues/186)) ([9a57f3d](https://github.com/sassdavid/relgap/commit/9a57f3d154d65b59453a75f9905d5e63b518c2b9))
+* **deps:** update aws-sdk-go-v2 monorepo ([#178](https://github.com/sassdavid/relgap/issues/178)) ([6b9cb38](https://github.com/sassdavid/relgap/commit/6b9cb38bc6cd1b9e501b4a844344ac019445453a))
+* **deps:** update module github.com/charmbracelet/x/ansi to v0.12.1 ([#177](https://github.com/sassdavid/relgap/issues/177)) ([58cdcb6](https://github.com/sassdavid/relgap/commit/58cdcb662dc89f33d2a052074f97ca5a44db3fa1))
+* **deps:** update module github.com/hashicorp/hcl/v2 to v2.26.0 ([#184](https://github.com/sassdavid/relgap/issues/184)) ([a55fe03](https://github.com/sassdavid/relgap/commit/a55fe03e7d16ac5ed49fdae429b975d7b9aef4fb))
+* **deps:** update module github.com/klauspost/compress to v1.21.0 ([#180](https://github.com/sassdavid/relgap/issues/180)) ([3cc8f3f](https://github.com/sassdavid/relgap/commit/3cc8f3fb2bac20f0dcca4260454818fa4f13db58))
+* **deps:** update module github.com/yuin/goldmark/v2 to v2.2.0 ([#181](https://github.com/sassdavid/relgap/issues/181)) ([a98f504](https://github.com/sassdavid/relgap/commit/a98f5048c0fc0e4caec0d3097083d6747c5f0c10))
+* **deps:** update module github.com/zclconf/go-cty to v1.20.1 ([#183](https://github.com/sassdavid/relgap/issues/183)) ([2baccc6](https://github.com/sassdavid/relgap/commit/2baccc6a8da775b6c6aab729f419ea6a98a77d23))
+
 ## [0.14.2](https://github.com/sassdavid/relgap/compare/v0.14.1...v0.14.2) (2026-12-14)
 
 
