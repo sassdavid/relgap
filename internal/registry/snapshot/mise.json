@@ -1,4 +1,4 @@
-{"source":"https://github.com/jdx/mise","commit":"8e4424a110efc0bcfe8b327d4cce2bd7bf79db28","commit_date":"2026-12-21T02:38:16Z","entries":[
+{"source":"https://github.com/jdx/mise","commit":"90ab237d7b7b047d5ef32b966e3376fc573aca27","commit_date":"2026-12-28T11:52:01Z","entries":[
 {"short":"1password","backends":["vfox:jdx/vfox-1password","aqua:1password/cli"],"aliases":["1password-cli","op"]},
 {"short":"7zip","backends":["aqua:ip7z/7zip","github:ip7z/7zip"],"aliases":["7z"]},
 {"short":"aapt2","backends":["vfox:jdx/vfox-aapt2"]},
@@ -24,7 +24,7 @@
 {"short":"amazon-ecr-credential-helper","backends":["aqua:awslabs/amazon-ecr-credential-helper"]},
 {"short":"amazon-ecs-cli","backends":["aqua:aws/amazon-ecs-cli"],"aliases":["ecs-cli"]},
 {"short":"amp","backends":["npm:@ampcode/cli"]},
-{"short":"android-cli","backends":["http:android-cli"]},
+{"short":"android-cli","backends":["http:android-cli","http:android-cli"]},
 {"short":"android-sdk","backends":["vfox:jdx/vfox-android-sdk"]},
 {"short":"ansible","backends":["pipx:ansible"]},
 {"short":"ansible-core","backends":["pipx:ansible-core"],"aliases":["ansible-base"]},
@@ -92,6 +92,7 @@
 {"short":"black","backends":["aqua:psf/black"]},
 {"short":"blaze","backends":["github:indexable-inc/blaze"]},
 {"short":"blender","backends":["aqua:blender/blender"]},
+{"short":"blood","backends":["github:anomalyco/blood"]},
 {"short":"bob","backends":["aqua:MordechaiHadad/bob","cargo:bob-nvim"]},
 {"short":"boilerplate","backends":["aqua:gruntwork-io/boilerplate"]},
 {"short":"bombardier","backends":["aqua:codesenberg/bombardier"]},
