@@ -12,8 +12,8 @@ the binary. Both registries are MIT-licensed, and relgap keeps their license tex
 
 | Registry | Source | Commit | Commit date | Entries |
 |---|---|---|---|---|
-| mise | [jdx/mise](https://github.com/jdx/mise) | [`8e4424a110ef`](https://github.com/jdx/mise/commit/8e4424a110efc0bcfe8b327d4cce2bd7bf79db28) | 2026-12-21T02:38:16Z | 1052 |
-| aqua | [aquaproj/aqua-registry](https://github.com/aquaproj/aqua-registry) | [`1ca07b80687b`](https://github.com/aquaproj/aqua-registry/commit/1ca07b80687b79acc4f2cb77d115861c071d3bf9) | 2026-12-21T08:59:48Z | 2438 |
+| mise | [jdx/mise](https://github.com/jdx/mise) | [`90ab237d7b7b`](https://github.com/jdx/mise/commit/90ab237d7b7b047d5ef32b966e3376fc573aca27) | 2026-12-28T11:52:01Z | 1053 |
+| aqua | [aquaproj/aqua-registry](https://github.com/aquaproj/aqua-registry) | [`749c296f6cc5`](https://github.com/aquaproj/aqua-registry/commit/749c296f6cc5a5b18fee85558ec51e341413e079) | 2026-12-28T12:45:20Z | 2445 |
 
 When mise is on `PATH`, relgap reads `mise registry --json` instead of the mise copy, so the
 registry matches the mise you run. The aqua copy is always the embedded one. This page describes
