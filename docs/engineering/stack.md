@@ -93,7 +93,7 @@ age except where the docs-site spec names the version ([ADR-0016](adr/0016-docs-
 
 | Concern | Module | Latest | Note |
 |---|---|---|---|
-| GitHub REST | `github.com/google/go-github/v93` | v93.0.0 | no v94 yet |
+| GitHub REST | `github.com/google/go-github/v94` | v94.0.0 | released 2026-12-23. It removed `WithHTTPClient` (google/go-github#4637): `internal/github` passes its transport with `WithTransport` and the token with `WithAuthToken`, which sends it to the API and upload URLs only |
 | GitHub GraphQL | `github.com/shurcooL/githubv4` | v0.0.0-20260209031235-2402fdf4a9ed | pseudo-versions only (normal for this module) |
 | GitHub auth | `github.com/cli/go-gh/v2` | v2.17.0 | only `pkg/config`, to read the token in gh's `hosts.yml` (it brings `gopkg.in/yaml.v3`). relgap reads `GH_TOKEN`/`GITHUB_TOKEN` from the injected env and runs `gh auth token` through `execx`, because `pkg/auth` reads `os.Getenv` and runs gh without a timeout |
 | Markdown AST | `github.com/yuin/goldmark/v2` | **v2.1.16** (2026-11-11) | stable since v2.0.0 (2026-08-27); GitHub "Latest" release; 29 v2 releases. Every node carries a start position, which is what mdindex needs. The README's "early stages" note concerns third-party extensions only, and relgap uses none ([relgap ADR-0001](../plan/adr/0001-goldmark-section-index.md)) |
