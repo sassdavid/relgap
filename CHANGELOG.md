@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.14.3](https://github.com/sassdavid/relgap/compare/v0.14.2...v0.14.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** refresh the embedded mise and aqua registry snapshots ([#186](https://github.com/sassdavid/relgap/issues/186)) ([9a57f3d](https://github.com/sassdavid/relgap/commit/9a57f3d154d65b59453a75f9905d5e63b518c2b9))
+* **deps:** refresh the embedded mise and aqua registry snapshots ([#196](https://github.com/sassdavid/relgap/issues/196)) ([3b1dbda](https://github.com/sassdavid/relgap/commit/3b1dbdac23f373126f42a7530d19c50d1abf67fd))
+* **deps:** update aws-sdk-go-v2 monorepo ([#178](https://github.com/sassdavid/relgap/issues/178)) ([6b9cb38](https://github.com/sassdavid/relgap/commit/6b9cb38bc6cd1b9e501b4a844344ac019445453a))
+* **deps:** update aws-sdk-go-v2 monorepo ([#188](https://github.com/sassdavid/relgap/issues/188)) ([5d5b4e1](https://github.com/sassdavid/relgap/commit/5d5b4e1da66a868bebec33ddf936ebdbb099e7b0))
+* **deps:** update dependency oxfmt to v0.84.0 ([#194](https://github.com/sassdavid/relgap/issues/194)) ([15c3a44](https://github.com/sassdavid/relgap/commit/15c3a448f00aed1a6e2f63ace16ac68ea52d267f))
+* **deps:** update module github.com/aws/smithy-go to v1.32.1 ([#179](https://github.com/sassdavid/relgap/issues/179)) ([a529338](https://github.com/sassdavid/relgap/commit/a52933882320e19dae0d983906435f6ba46bcbd5))
+* **deps:** update module github.com/charmbracelet/x/ansi to v0.12.1 ([#177](https://github.com/sassdavid/relgap/issues/177)) ([58cdcb6](https://github.com/sassdavid/relgap/commit/58cdcb662dc89f33d2a052074f97ca5a44db3fa1))
+* **deps:** update module github.com/charmbracelet/x/ansi to v0.12.2 ([#189](https://github.com/sassdavid/relgap/issues/189)) ([255ce02](https://github.com/sassdavid/relgap/commit/255ce02acb4cb9f69d4e44857504884ec240fec4))
+* **deps:** update module github.com/google/go-github to v94 ([#199](https://github.com/sassdavid/relgap/issues/199)) ([2d9ec7c](https://github.com/sassdavid/relgap/commit/2d9ec7cc28f7c99403b9792988af0e27e46d5f4c))
+* **deps:** update module github.com/hashicorp/hcl/v2 to v2.26.0 ([#184](https://github.com/sassdavid/relgap/issues/184)) ([a55fe03](https://github.com/sassdavid/relgap/commit/a55fe03e7d16ac5ed49fdae429b975d7b9aef4fb))
+* **deps:** update module github.com/johanneskaufmann/html-to-markdown/v2 to v2.5.3 ([#190](https://github.com/sassdavid/relgap/issues/190)) ([a5c7c3e](https://github.com/sassdavid/relgap/commit/a5c7c3e27edd901012d7337c037cae5b46f16d24))
+* **deps:** update module github.com/klauspost/compress to v1.21.0 ([#180](https://github.com/sassdavid/relgap/issues/180)) ([3cc8f3f](https://github.com/sassdavid/relgap/commit/3cc8f3fb2bac20f0dcca4260454818fa4f13db58))
+* **deps:** update module github.com/yuin/goldmark/v2 to v2.2.0 ([#181](https://github.com/sassdavid/relgap/issues/181)) ([a98f504](https://github.com/sassdavid/relgap/commit/a98f5048c0fc0e4caec0d3097083d6747c5f0c10))
+* **deps:** update module github.com/yuin/goldmark/v2 to v2.2.1 ([#191](https://github.com/sassdavid/relgap/issues/191)) ([d5d0613](https://github.com/sassdavid/relgap/commit/d5d0613c05deb11a156658cf1dd4523c31f61f3b))
+* **deps:** update module github.com/zclconf/go-cty to v1.20.1 ([#183](https://github.com/sassdavid/relgap/issues/183)) ([2baccc6](https://github.com/sassdavid/relgap/commit/2baccc6a8da775b6c6aab729f419ea6a98a77d23))
+
 ## [0.14.2](https://github.com/sassdavid/relgap/compare/v0.14.1...v0.14.2) (2026-12-14)
 
 
