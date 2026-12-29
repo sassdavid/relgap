@@ -295,6 +295,45 @@ func TestUnauthorized(t *testing.T) {
 	assert.Contains(t, err.Error(), "gh auth login")
 }
 
+func TestRESTToken(t *testing.T) {
+	t.Parallel()
+	for token, want := range map[string]string{"tok": "Bearer tok", "": ""} {
+		t.Run("token="+token, func(t *testing.T) {
+			t.Parallel()
+			f := &fakeAPI{}
+			c := newClient(t, f, token)
+			_, err := c.File(t.Context(), "o/r", "", "doc/change logs/CHANGELOG.md")
+			require.NoError(t, err)
+			assert.Equal(t, []string{want}, f.auth)
+		})
+	}
+}
+
+func TestRESTTokenStaysOnAPIHost(t *testing.T) {
+	t.Parallel()
+	auth := map[string]string{}
+	transport := roundTripFunc(func(req *http.Request) (*http.Response, error) {
+		auth[req.URL.Host] = req.Header.Get("Authorization")
+		w := httptest.NewRecorder()
+		if req.URL.Host == httpx.GitHubAPIHost {
+			http.Redirect(w, req, "https://files.test/CHANGELOG.md", http.StatusFound)
+		} else {
+			_, _ = w.WriteString("body")
+		}
+		resp := w.Result()
+		resp.Request = req
+		return resp, nil
+	})
+	c, err := github.New(&http.Client{Transport: transport},
+		github.Options{Token: "tok", Logger: slog.New(slog.DiscardHandler)})
+	require.NoError(t, err)
+
+	got, err := c.File(t.Context(), "o/r", "", "CHANGELOG.md")
+	require.NoError(t, err)
+	assert.Equal(t, "body", string(got))
+	assert.Equal(t, map[string]string{httpx.GitHubAPIHost: "Bearer tok", "files.test": ""}, auth)
+}
+
 func TestInvalidRepo(t *testing.T) {
 	t.Parallel()
 	c := newClient(t, &fakeAPI{}, "")

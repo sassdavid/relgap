@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	gogithub "github.com/google/go-github/v93/github"
+	gogithub "github.com/google/go-github/v94/github"
 	"github.com/shurcooL/githubv4"
 	"golang.org/x/sync/errgroup"
 
@@ -61,8 +61,12 @@ type Client struct {
 
 // New returns a client that sends requests through hc and authenticates with o.Token.
 func New(hc *http.Client, o Options) (*Client, error) {
-	authed := &http.Client{Transport: &authTransport{token: o.Token, next: hc.Transport}}
-	rest, err := gogithub.NewClient(gogithub.WithHTTPClient(authed))
+	// go-github adds the token itself, to its API and upload URLs only.
+	opts := []gogithub.ClientOptionsFunc{gogithub.WithTransport(&authTransport{next: hc.Transport})}
+	if o.Token != "" {
+		opts = append(opts, gogithub.WithAuthToken(o.Token))
+	}
+	rest, err := gogithub.NewClient(opts...)
 	if err != nil {
 		return nil, fmt.Errorf("create github rest client: %w", err)
 	}
@@ -74,7 +78,7 @@ func New(hc *http.Client, o Options) (*Client, error) {
 		bodies:      map[string]map[string]Release{},
 	}
 	if o.Token != "" {
-		c.gql = githubv4.NewClient(authed)
+		c.gql = githubv4.NewClient(&http.Client{Transport: &authTransport{token: o.Token, next: hc.Transport}})
 	}
 	if c.batch <= 0 {
 		c.batch = defaultBatch
@@ -209,7 +213,7 @@ func splitRepo(repo string) (string, string, error) {
 	return owner, name, nil
 }
 
-// authTransport adds the token to GitHub API requests and turns 401 into [ErrAuth].
+// authTransport adds the token, if it has one, to GitHub API requests and turns 401 into [ErrAuth].
 type authTransport struct {
 	token string
 	next  http.RoundTripper

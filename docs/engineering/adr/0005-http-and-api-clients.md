@@ -14,7 +14,7 @@
 - User-Agent: `relgap/<version> (+https://github.com/sassdavid/relgap)`. Never personal data.
 
 **GitHub.**
-- `go-github/v93` for REST. `githubv4` for GraphQL, batching 20–50 repos per query with aliases.
+- `go-github/v94` for REST. `githubv4` for GraphQL, batching 20–50 repos per query with aliases.
 - Large files are fetched with `Accept: application/vnd.github.raw`: the contents API returns `encoding: none` above 1 MB (awscli and claude-code changelogs are 1.2–1.5 MB). Avoid raw.githubusercontent.com, which ignores tokens and has been 429-throttled since 2025-05.
 - Token resolution: `go-gh/v2/pkg/auth.TokenForHost` (`GH_TOKEN` → `GITHUB_TOKEN` → gh config/keyring). Without a token: warn once, cap concurrency at 2, prefer the cache.
 

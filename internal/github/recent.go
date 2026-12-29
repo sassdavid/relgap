@@ -8,7 +8,7 @@ import (
 	"strings"
 	"sync"
 
-	gogithub "github.com/google/go-github/v93/github"
+	gogithub "github.com/google/go-github/v94/github"
 	"github.com/shurcooL/githubv4"
 	"golang.org/x/sync/errgroup"
 )
